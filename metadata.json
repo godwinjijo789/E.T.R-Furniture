@@ -1,0 +1,6 @@
+{
+  "name": "E.T.R Furniture",
+  "description": "A premium, modern furniture showroom website with an admin dashboard and AI-powered recommendations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

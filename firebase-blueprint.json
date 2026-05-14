@@ -1,0 +1,77 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Furniture product details",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "category": { "type": "string", "enum": ["Sofas", "Beds", "Dining Tables", "Office Furniture", "Cupboards", "Chairs", "TV Units", "Customized"] },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "imageUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "isFeatured": { "type": "boolean" }
+      },
+      "required": ["name", "category", "price", "imageUrl"]
+    },
+    "Enquiry": {
+      "title": "Enquiry",
+      "description": "Customer contact/enquiry details",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "phone": { "type": "string" },
+        "message": { "type": "string" },
+        "productId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["new", "read", "responded"] }
+      },
+      "required": ["name", "email", "message", "createdAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Customer testimonial/review",
+      "type": "object",
+      "properties": {
+        "userName": { "type": "string" },
+        "userImage": { "type": "string" },
+        "rating": { "type": "number" },
+        "comment": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "isApproved": { "type": "boolean" }
+      },
+      "required": ["userName", "rating", "comment", "createdAt"]
+    },
+    "UserSession": {
+      "title": "UserSession",
+      "description": "User browsing history and preferences",
+      "type": "object",
+      "properties": {
+        "browsingHistory": { "type": "array", "items": { "type": "string" } },
+        "preferences": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "products": {
+      "schema": "Product",
+      "description": "Collection of furniture products"
+    },
+    "enquiries": {
+      "schema": "Enquiry",
+      "description": "Collection of customer enquiries"
+    },
+    "reviews": {
+      "schema": "Review",
+      "description": "Collection of customer reviews"
+    },
+    "userSessions": {
+      "schema": "UserSession",
+      "description": "User browsing history and preferences"
+    }
+  }
+}
